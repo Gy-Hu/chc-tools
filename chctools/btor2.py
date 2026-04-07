@@ -1199,7 +1199,7 @@ class Ts:
         self.reduce_bads()
         if self.bads:
             return self.bads[0]
-        return z3.Bool(False, self.ctx)
+        return z3.BoolVal(False, self.ctx)
 
     def reduce_bads(self) -> None:
         if len(self.bads) > 1:
@@ -2017,12 +2017,7 @@ def main() -> None:
 
     args: argparse.Namespace = parser.parse_args()
 
-    btor2chc(args.input, args.output, fmt=args.fmt, n=1)
-
-    # new BMC in use
-    ts: Ts = btor2ts( args.input )
-    model = bmc2model( ts, 100 )
-    print( "unsat after %d steps" %(model[1]) if model[0] is None else "sat in %d steps" %(model[1]) )
+    btor2chc(args.input, args.output, fmt=args.fmt)
 
     if args.input != sys.stdin:
         args.input.close()
